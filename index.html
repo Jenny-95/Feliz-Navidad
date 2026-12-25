@@ -17,6 +17,7 @@
   [hidden] { display:none !important; }
   #gracias { color:#86efac; }
   .mensaje p { color:#cbd5e1; font-size:.95rem; }
+  .mensaje .firma { font-size:1.25rem; font-weight:600; color:#ffd700; margin-bottom:4px; }
   #cuenta { margin-top:8px; color:#ffe08a; font-weight:600; font-variant-numeric:tabular-nums; }
   button { font:inherit; cursor:pointer; border:0; }
   #abrir {
@@ -54,6 +55,7 @@
 
 <div class="mensaje">
   <h1>¡Feliz Navidad!</h1>
+  <p class="firma">Con cariño, Jennifer Aguiluz 💛</p>
   <p>Hacé clic o tocá el cielo para lanzar magia navideña ✨</p>
   <p id="cuenta"></p>
 </div>
@@ -187,6 +189,58 @@ function muneco(x, y, s) {
   ctx.restore();
 }
 
+// Pastor alemán sentado, mirando a la derecha
+function perro(x, y, s, t) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+  const ovalo = (cx, cy, rx, ry, giro, color) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, giro, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  const negro = '#1c1917', fuego = '#c27c2c', crema = '#e0a458';
+  // cola que se mueve
+  ctx.strokeStyle = negro;
+  ctx.lineWidth = 13;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-28, -14);
+  ctx.quadraticCurveTo(-58, -2, -68, -18 + Math.sin(t * 6) * 9);
+  ctx.stroke();
+  ovalo(-6, -38, 26, 39, .55, fuego);       // cuerpo
+  ovalo(-14, -48, 17, 30, .55, negro);      // lomo oscuro
+  ovalo(-17, -19, 21, 19, 0, fuego);        // anca
+  ovalo(-5, -4, 18, 6, 0, crema);           // pata trasera
+  ovalo(14, -46, 11, 22, .15, crema);       // pecho
+  ctx.fillStyle = fuego;
+  ctx.fillRect(8, -38, 9, 36);
+  ctx.fillRect(21, -38, 9, 36);
+  ovalo(15, -3, 8, 5, 0, crema);
+  ovalo(28, -3, 8, 5, 0, crema);
+  poligono([[2,-88],[5,-126],[20,-94]], negro);    // orejas
+  poligono([[18,-93],[31,-124],[36,-86]], negro);
+  poligono([[7,-94],[8,-115],[16,-95]], '#a8765a');
+  poligono([[23,-93],[30,-113],[32,-90]], '#a8765a');
+  ovalo(19, -80, 20, 19, 0, fuego);         // cabeza
+  ovalo(14, -88, 13, 9, -.3, negro);
+  ovalo(39, -73, 18, 10, .15, fuego);       // hocico
+  ovalo(44, -75, 13, 6, .15, negro);
+  ovalo(40, -62, 5, 8, -.2, '#f472b6');     // lengua
+  circulo(55, -74, 5, '#0c0a09');
+  circulo(26, -84, 3.2, '#0c0a09');
+  circulo(27, -85, 1, '#fff');
+  ctx.strokeStyle = '#dc2626';              // collar navideño
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(1, -67);
+  ctx.quadraticCurveTo(14, -56, 30, -62);
+  ctx.stroke();
+  circulo(19, -54, 5, '#ffd700');
+  ctx.restore();
+}
+
 function arbol(x, y, s, t) {
   ctx.save();
   ctx.translate(x, y);
@@ -314,6 +368,8 @@ function animar(ahora) {
     muneco(ancho * .18, alto * .88, s);
   }
   arbol(ancho * .72, alto * .87, s, t);
+
+  perro(ancho * (ancho > 600 ? .55 : .41), alto * (ancho > 600 ? .93 : .9), s * (ancho > 600 ? 1.1 : 1), t);
 
   santaX += 2.4 * dt;
   if (santaX > ancho + 60) santaX = -320 * s;
